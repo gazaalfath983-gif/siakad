@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreJenisKegiatanRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'jeniskegiatan' => 'required|string|max:255|unique:jenis_kegiatan,jeniskegiatan',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'jeniskegiatan.required' => 'Jenis kegiatan harus diisi.',
+            'jeniskegiatan.string' => 'Jenis kegiatan harus berupa teks.',
+            'jeniskegiatan.max' => 'Jenis kegiatan maksimal 255 karakter.',
+            'jeniskegiatan.unique' => 'Jenis kegiatan sudah digunakan.',
+        ];
+    }
+}
